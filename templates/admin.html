@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SATIYSAR — Админ-панель</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+  <div class="admin-app">
+    <header class="admin-header">
+      <h1>SATIYSAR — Админ</h1>
+      <div class="header-actions">
+        <input type="password" id="admin-secret" placeholder="Секретный ключ" class="secret-input">
+        <button type="button" id="btn-login" class="btn btn-primary">Войти</button>
+      </div>
+    </header>
+
+    <div class="admin-content" id="admin-content">
+      <div class="login-prompt" id="login-prompt">
+        <p>Введите секретный ключ администратора для доступа к панели.</p>
+      </div>
+
+      <div class="dashboard hidden" id="dashboard">
+        <nav class="admin-tabs">
+          <button type="button" class="admin-tab active" data-tab="orders">Заказы</button>
+          <button type="button" class="admin-tab" data-tab="menu">Меню</button>
+        </nav>
+
+        <section class="tab-content active" id="tab-orders">
+          <div class="orders-filters">
+            <select id="filter-status">
+              <option value="">Все статусы</option>
+              <option value="pending">Ожидает</option>
+              <option value="accepted">Принят</option>
+              <option value="preparing">Готовится</option>
+              <option value="ready">Готов</option>
+              <option value="completed">Выполнен</option>
+              <option value="cancelled">Отменён</option>
+            </select>
+            <button type="button" id="btn-refresh-orders" class="btn btn-secondary">Обновить</button>
+          </div>
+          <div class="orders-table-wrap">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Клиент</th>
+                  <th>Статус</th>
+                  <th>Дата</th>
+                  <th>Состав</th>
+                  <th>Действия</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="tab-content" id="tab-menu">
+          <div class="menu-categories" id="menu-categories"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.APP_CONFIG = { apiUrl: "{{ api_url }}" };
+  </script>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>
